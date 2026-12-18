@@ -10,13 +10,8 @@
   publish = "public"
   functions = "netlify/functions"
 
-# API: the function declares config.path = "/api/*"; the redirect keeps the
-# pretty URL working even if the function is ever renamed.
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/api/:splat"
-  status = 200
-  force = true
+# API routes are owned by the function itself (config.path = "/api/*").
+# No /api/* redirect here: it would shadow the function route.
 
 # SPA fallback: unknown paths land on the shell instead of a 404.
 [[redirects]]

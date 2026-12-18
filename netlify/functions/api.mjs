@@ -228,7 +228,7 @@ const DEMO = {
       role_ar: 'قوة وإعداد بدني',
       bio_en: 'Replace this with your coach profile: certifications, years on the floor, and what they coach best.',
       bio_ar: 'استبدل ده ببروفايل المدرب: الشهادات، سنوات الخبرة، وإيه اللي بيقدمه أحسن.',
-      photo: 'img/coach1.webp',
+      photo: '',
       tags: ['Strength', 'Olympic lifts'],
     },
     {
@@ -238,7 +238,7 @@ const DEMO = {
       role_ar: 'ملاكمة ولياقة',
       bio_en: 'Replace this with your coach profile. Keep it short and specific.',
       bio_ar: 'استبدل ده ببروفايل المدرب. خليه قصير ومحدد.',
-      photo: 'img/coach2.webp',
+      photo: '',
       tags: ['Boxing', 'Conditioning'],
     },
     {
@@ -248,7 +248,7 @@ const DEMO = {
       role_ar: 'حركة وتأهيل',
       bio_en: 'Replace this with your coach profile.',
       bio_ar: 'استبدل ده ببروفايل المدربة.',
-      photo: 'img/coach3.webp',
+      photo: '',
       tags: ['Mobility', 'Prehab'],
     },
     {
@@ -258,7 +258,7 @@ const DEMO = {
       role_ar: 'لياقة جماعية',
       bio_en: 'Replace this with your coach profile.',
       bio_ar: 'استبدل ده ببروفايل المدرب.',
-      photo: 'img/coach4.webp',
+      photo: '',
       tags: ['Circuits', 'Kettlebells'],
     },
   ],

@@ -171,13 +171,15 @@ h1, h2, h3, h4 {
 
 /* ---------------------------------------------------------------- header */
 .site-header {
-  position: fixed;
+  position: sticky;
   inset-block-start: 0;
   inset-inline: 0;
   z-index: 60;
   height: var(--header-h);
   display: flex;
   align-items: center;
+  background: rgba(10, 10, 11, 0.72);
+  backdrop-filter: blur(14px) saturate(140%);
   transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
   border-bottom: 1px solid transparent;
 }
@@ -275,13 +277,19 @@ h1, h2, h3, h4 {
   .mobile-nav { display: none; }
 }
 
+@media (max-width: 560px) {
+  .header-actions > .btn { display: none; }
+  .brand { font-size: 17px; }
+  .brand__mark { width: 26px; height: 26px; }
+}
+
 /* ------------------------------------------------------------------ hero */
 .hero {
   position: relative;
-  min-height: 92svh;
+  min-height: min(88svh, 820px);
   display: grid;
   align-items: center;
-  padding-block: calc(var(--header-h) + 48px) 56px;
+  padding-block: clamp(40px, 7vw, 84px) clamp(40px, 6vw, 64px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -315,10 +323,12 @@ h1, h2, h3, h4 {
   align-items: center;
 }
 .hero h1 {
-  font-size: clamp(44px, 12vw, 116px);
+  font-size: clamp(40px, 8.6vw, 92px);
   margin-block: 18px 0;
-  line-height: 0.92;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
 }
+[dir="rtl"] .hero h1 { font-size: clamp(36px, 7.6vw, 78px); line-height: 1.12; }
 .hero h1 em { font-style: normal; color: var(--ember); }
 .hero__sub { margin-block: 20px 30px; font-size: clamp(16px, 2.6vw, 19px); color: #ded9d1; max-width: 46ch; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -438,6 +448,31 @@ h1, h2, h3, h4 {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  overflow: visible;
+}
+
+.trainer__initials {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background:
+    radial-gradient(120% 90% at 25% 0%, rgba(255, 77, 28, 0.3), transparent 62%),
+    linear-gradient(160deg, #1d1d21, #101012);
+}
+.trainer__initials span {
+  font-family: var(--font-display);
+}
+[dir="rtl"] .trainer__initials span {
+  font-family: var(--font-ar-display);
+  font-weight: 900;
+  font-size: clamp(56px, 8vw, 88px);
+}
+.trainer__initials span {
+  font-size: clamp(44px, 6vw, 64px);
+  letter-spacing: 0.04em;
+  color: #f3f0ea;
+  opacity: 0.92;
+  text-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
 }
 .plan--featured {
   border-color: rgba(255, 77, 28, 0.55);
@@ -645,7 +680,7 @@ h1, h2, h3, h4 {
 }
 
 /* ------------------------------------------------------------- page hero */
-.page-head { padding-block: calc(var(--header-h) + 64px) 30px; position: relative; }
+.page-head { padding-block: clamp(36px, 6vw, 64px) 30px; position: relative; }
 .page-head::after {
   content: "";
   position: absolute;

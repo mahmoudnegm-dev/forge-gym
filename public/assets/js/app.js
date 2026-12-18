@@ -238,8 +238,8 @@ const logo = (size = 30) => {
 
 const money = (value, currency) => {
   const n = Number(value || 0);
-  const formatted = n % 1 === 0 ? n.toLocaleString(isAr() ? 'ar-EG' : 'en-US') : n.toFixed(2);
-  return formatted;
+  // Western digits in both languages: prices read as 900, not ٩٠٠.
+  return n % 1 === 0 ? n.toLocaleString('en-US') : n.toFixed(2);
 };
 
 const pick = (row, base) => {
@@ -249,6 +249,14 @@ const pick = (row, base) => {
 };
 
 const imgSrc = (path, fallback = 'img/interior.webp') => `${ASSET}${path || fallback}`;
+
+// A missing image leaves a designed panel behind instead of a broken-image icon.
+document.addEventListener('error', (event) => {
+  const img = event.target;
+  if (!img || img.tagName !== 'IMG') return;
+  img.style.visibility = 'hidden';
+  if (img.parentElement) img.parentElement.style.background = 'linear-gradient(140deg,#1b1b1f,#101012)';
+}, true);
 
 const site = () => state.site || { settings: {}, classes: [], trainers: [], plans: [], sessions: [], reviews: [] };
 
@@ -399,14 +407,12 @@ const CATS = {
 const catLabel = (cat) => (CATS[cat] ? CATS[cat][state.lang] : cat);
 
 function trainerCard(coach) {
-  const initials = (pick(coach, 'name') || 'FG').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+  const words = (pick(coach, 'name') || 'FG').split(' ').filter(Boolean);
+  // One glyph in Arabic (two Arabic initials read as stray strokes), two in Latin.
+  const initials = isAr() ? (words[0] || 'ف').slice(0, 1) : words.map((w) => w[0]).join('').slice(0, 2).toUpperCase();
   const media = coach.photo
     ? el('img', { src: imgSrc(coach.photo), alt: pick(coach, 'name'), loading: 'lazy', decoding: 'async' })
-    : el('div', {
-        class: 'trainer__initials',
-        html: `<span>${escapeHtml(initials)}</span>`,
-        style: 'display:grid;place-items:center;height:100%;background:radial-gradient(120% 90% at 20% 0%,rgba(255,77,28,.28),transparent 60%),#17171a;font-family:var(--font-display);font-size:64px;color:#f3f0ea',
-      });
+    : el('div', { class: 'trainer__initials' }, el('span', { text: initials }));
   return el('article', { class: 'card reveal' },
     el('div', { class: 'trainer__media' }, media),
     el('div', { class: 'trainer__body' },
