@@ -1,0 +1,8 @@
+node_modules/
+.netlify/
+.vercel/
+.env
+.env.local
+*.log
+.DS_Store
+.local-store.json

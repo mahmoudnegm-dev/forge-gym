@@ -1,5 +1,5 @@
 // Rewrite ?v=<hash> on CSS/JS links so a deploy never serves a stale asset
-// from the immutable /assets/* cache rule in netlify.toml.
+// from the immutable /assets/* cache rule in vercel.json.
 // Run before every deploy: node scripts/version.mjs
 
 import { readFile, writeFile, readdir } from 'node:fs/promises';
