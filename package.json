@@ -2,7 +2,7 @@
   "name": "forge-gym",
   "version": "1.0.0",
   "private": true,
-  "description": "FORGE GYM \u2014 gym website with a full admin dashboard (Netlify Functions + Blobs)",
+  "description": "FORGE GYM — gym website with a full admin dashboard (Netlify Functions + Blobs)",
   "type": "module",
   "scripts": {
     "dev": "netlify dev",
@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@netlify/blobs": "^8.1.0",
+    "@vercel/blob": "^3.0.0",
     "mysql2": "^3.11.0"
   },
   "devDependencies": {
