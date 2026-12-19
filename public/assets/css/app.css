@@ -734,7 +734,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .video-card:hover .video-card__play i { transform: scale(1.08); }
 .video-card__play svg { width: 20px; height: 20px; fill: #fff; margin-inline-start: 3px; }
-.video-card__body { padding: var(--space-4); display: grid; gap: 6px; }
+.video-card__body { padding: var(--space-4); display: grid; gap: 6px; justify-items: start; }
+.video-card__body .chip { justify-self: start; }
 .video-card__time {
   position: absolute; bottom: 10px; inset-inline-end: 10px;
   background: rgba(8, 9, 10, 0.82); color: #fff;
