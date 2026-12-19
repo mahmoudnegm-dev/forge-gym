@@ -11,7 +11,7 @@ Dashboard: **https://forge-gym-eg.netlify.app/admin/**
 | --- | --- | --- |
 | Front end | Vanilla HTML/CSS/JS, one shell per route | No build step, no framework payload, ~30 KB of CSS and ~40 KB of JS for the whole site |
 | API | One Netlify Function (`netlify/functions/api.mjs`), Node 20, Web APIs only | Handles every `/api` route; no Express, no cold-start dependencies beyond Blobs |
-| Storage | Netlify Blobs (strong consistency) | Free tier, no card, no external database to run |
+| Storage | Netlify Blobs, Vercel Blob, or MySQL/TiDB — one interface, three adapters | Same handler on both hosts; `lib/stores.mjs` picks the store from the environment |
 | Auth | PBKDF2-SHA256 (120k iterations) passwords, HMAC-signed HttpOnly session cookie, CSRF header on writes | No session library, no JWT secret in the client |
 | Hosting | Netlify free plan, `forge-gym-eg.netlify.app` | HTTPS included, no card |
 
@@ -71,8 +71,20 @@ Verified against the live deployment on 19 Dec 2026: every page returns 200, `/a
 
 ## Deploy
 
+The app runs on either host from the same handler (`lib/handler.mjs`); only the adapter and the store differ.
+
+**Vercel** (static site in `public/`, API in `api/[...path].mjs`):
+
+1. Import the repo in Vercel (framework preset: Other). `vercel.json` sets the output directory and headers.
+2. Add storage, then set the matching environment variable:
+   - Vercel Blob → `BLOB_READ_WRITE_TOKEN` (added automatically when the store is connected), or
+   - MySQL/TiDB → `DATABASE_URL=mysql://user:pass@host:4000/forge_gym?ssl={"rejectUnauthorized":true}`
+3. Deploy. `node scripts/version.mjs` before each push so asset links change.
+
+**Netlify** (same site, Blobs storage):
+
 ```bash
-node scripts/version.mjs                      # cache-bust CSS/JS links
+node scripts/version.mjs
 NETLIFY_AUTH_TOKEN=… npx netlify deploy --prod \
   --dir=public --functions=netlify/functions --site=<site-id>
 ```
@@ -95,11 +107,16 @@ Rate limits: 12 bookings and 12 messages per IP per 10 minutes, 6 reviews per ho
 public/                 static site (index + one folder per route + /admin)
 public/assets/css       app.css (public), admin.css (dashboard)
 public/assets/js        app.js (public SPA), admin.js (dashboard)
-netlify/functions/api.mjs   the whole API
-netlify.toml            publish dir, function bundler, headers, SPA fallback
+lib/handler.mjs         every API route, runtime-agnostic
+lib/stores.mjs          JSON file / Netlify Blobs / Vercel Blob / MySQL adapters
+api/[...path].mjs       Vercel adapter (Node req/res -> Web Request)
+netlify/functions/api.mjs  Netlify adapter (Blobs)
+netlify.toml, vercel.json  host configuration
 scripts/                version.mjs (asset hashes), push.mjs (GitHub API push)
 tests/api.test.mjs      API test suite
 ```
+
+The MySQL adapter creates its `records` table on first use (collection + id + JSON body), so no migration step is needed.
 
 ## Credits
 

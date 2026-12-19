@@ -2,16 +2,21 @@
 // DATABASE_URL is a mysql:// URL, set as a Vercel environment variable.
 
 import handler from '../lib/handler.mjs';
-import { mysqlStore } from '../lib/stores.mjs';
+import { mysqlStore, vercelBlobStore } from '../lib/stores.mjs';
 
 let storePromise;
 function getStore() {
-  if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is not set');
+  // MySQL (TiDB) when a connection string is set, otherwise Vercel Blob.
+  const make = process.env.DATABASE_URL
+    ? () => mysqlStore(process.env.DATABASE_URL)
+    : () => vercelBlobStore();
   if (!storePromise) {
-    storePromise = mysqlStore(process.env.DATABASE_URL).catch((err) => {
-      storePromise = null;
-      throw err;
-    });
+    storePromise = Promise.resolve()
+      .then(make)
+      .catch((err) => {
+        storePromise = null;
+        throw err;
+      });
   }
   return storePromise;
 }
