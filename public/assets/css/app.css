@@ -396,6 +396,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   backdrop-filter: blur(14px);
   border-bottom-color: var(--line-soft);
 }
+section { scroll-margin-top: calc(var(--header-h) + 14px); }
+
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; }
@@ -1005,6 +1007,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 @media (max-width: 620px) {
   :root { --space-8: 56px; --space-9: 72px; }
+  .brand small { display: none; }
+  .header-actions { gap: 6px; }
+  .header-actions > a.btn--ghost { display: none; }
+  .header-actions .btn { padding-inline: 12px; font-size: var(--step--1); }
+  .lang-toggle button { padding: 4px 8px; }
   .hero { min-height: 88svh; }
   .hero__lead { font-size: var(--step-0); }
   .hero__cta .btn { flex: 1 1 auto; }
