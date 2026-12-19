@@ -654,6 +654,15 @@ function statusSelect(collection, row, options) {
   }, options.map((opt) => h('option', { value: opt, selected: row.status === opt, text: a(`status_${opt}`) })));
 }
 
+function deleteButton(collection, row) {
+  return h('button', {
+    class: 'btn btn--danger btn--sm',
+    type: 'button',
+    text: a('del'),
+    onclick: () => removeRow(collection, row.id),
+  });
+}
+
 function bookingsTab() {
   const rows = A.data.bookings;
   if (!rows.length) return h('div', { class: 'empty' }, h('b', { text: a('empty') }));
@@ -661,7 +670,7 @@ function bookingsTab() {
     h('table', { class: 'table' },
       h('thead', {}, h('tr', {},
         h('th', { text: a('customer') }), h('th', { text: a('phone') }), h('th', { text: a('class') }),
-        h('th', { text: a('date') }), h('th', { text: a('notes') }), h('th', { text: a('status') }))),
+        h('th', { text: a('date') }), h('th', { text: a('notes') }), h('th', { text: a('status') }), h('th', { text: '' }))),
       h('tbody', {}, rows.map((row) => h('tr', {},
         h('td', {}, h('b', { text: row.name }), h('div', { class: 'small muted', text: row.email || '' })),
         h('td', { text: row.phone }),
@@ -669,6 +678,7 @@ function bookingsTab() {
         h('td', { class: 'small', text: fmtDate(row.createdAt) }),
         h('td', { class: 'small', text: row.notes || '—' }),
         h('td', {}, statusSelect('bookings', row, ['new', 'confirmed', 'cancelled', 'done'])),
+        h('td', { class: 'table__actions' }, deleteButton('bookings', row)),
       ))),
     ),
   );
@@ -680,7 +690,9 @@ function messagesTab() {
   return h('div', { class: 'admin__list admin__list--cards' }, rows.map((row) => h('article', { class: 'panel', style: 'margin-bottom:14px' },
     h('div', { style: 'display:flex;justify-content:space-between;gap:12px;align-items:center' },
       h('div', {}, h('b', { text: row.name }), h('div', { class: 'small muted', text: [row.email, row.phone, fmtDate(row.createdAt)].filter(Boolean).join(' · ') })),
-      statusSelect('messages', row, ['new', 'read', 'replied', 'archived'])),
+      h('div', { style: 'display:flex;gap:8px;align-items:center' },
+        statusSelect('messages', row, ['new', 'read', 'replied', 'archived']),
+        deleteButton('messages', row))),
     row.subject ? h('h4', { style: 'margin-top:12px', text: row.subject }) : null,
     h('p', { class: 'muted', style: 'margin-top:8px;white-space:pre-wrap', text: row.body }),
   )));
@@ -692,7 +704,9 @@ function reviewsTab() {
   return h('div', { class: 'admin__list admin__list--cards' }, rows.map((row) => h('article', { class: 'panel', style: 'margin-bottom:14px' },
     h('div', { style: 'display:flex;justify-content:space-between;gap:12px;align-items:center' },
       h('div', {}, h('b', { text: row.name }), h('div', { class: 'small muted', text: `★ ${row.rating} · ${fmtDate(row.createdAt)}` })),
-      statusSelect('reviews', row, ['pending', 'approved', 'hidden'])),
+      h('div', { style: 'display:flex;gap:8px;align-items:center' },
+        statusSelect('reviews', row, ['pending', 'approved', 'hidden']),
+        deleteButton('reviews', row))),
     h('p', { class: 'muted', style: 'margin-top:10px;white-space:pre-wrap', text: row.body }),
   )));
 }

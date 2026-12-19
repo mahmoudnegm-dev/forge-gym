@@ -34,7 +34,10 @@ before(async () => {
   process.env.FG_LOCAL_STORE = join(dir, 'store.json');
   process.env.ADMIN_EMAIL = ADMIN.email;
   process.env.ADMIN_PASSWORD = ADMIN.password;
-  handler = (await import('../netlify/functions/api.mjs')).default;
+  const { default: apiHandler } = await import('../lib/handler.mjs');
+  const { jsonStore } = await import('../lib/stores.mjs');
+  const store = jsonStore(process.env.FG_LOCAL_STORE);
+  handler = (req, ctx = {}) => apiHandler(req, { ...ctx, store });
 });
 
 after(async () => {
@@ -203,4 +206,20 @@ test('logout clears the cookie', async () => {
 test('unknown API paths 404', async () => {
   const { status } = await call('/nope');
   assert.equal(status, 404);
+});
+
+test('bookings, messages and reviews can be deleted by the owner', async () => {
+  const login = await call('/admin/login', { method: 'POST', body: ADMIN });
+  cookie = login.headers.get('set-cookie').split(';')[0];
+
+  const booking = await call('/bookings', { method: 'POST', body: { name: 'Delete Me', phone: '+201000000009' } });
+  const message = await call('/messages', { method: 'POST', body: { name: 'Delete Me', email: 'd@example.com', body: 'please remove this record' } });
+  const review = await call('/reviews', { method: 'POST', body: { name: 'Delete Me', rating: 5, body: 'this review should be removable' } });
+
+  for (const [collection, id] of [['bookings', booking.data.id], ['messages', message.data.id], ['reviews', review.data.id]]) {
+    const removed = await call(`/admin/${collection}/${id}`, { method: 'DELETE', headers: { 'x-fg-csrf': '1' } });
+    assert.equal(removed.status, 200, `${collection} delete`);
+    const list = await call(`/admin/${collection}`);
+    assert.ok(!list.data.items.some((row) => row.id === id), `${collection} row is gone`);
+  }
 });
