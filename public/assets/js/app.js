@@ -581,7 +581,7 @@ function viewHome() {
         </div>
         <a class="link-arrow" href="/trainers/">${esc(T('كل المدربين', 'All coaches'))} ${icon('arrow')}</a>
       </div>
-      <div class="grid-cards grid-cards--2">${trainers.map(trainerCard).join('')}</div>
+      <div class="grid-cards grid-cards--4">${trainers.map(trainerCard).join('')}</div>
     </div>
   </section>
 
@@ -688,7 +688,7 @@ function viewTrainers() {
   return `<section class="section" style="padding-top:calc(var(--header-h) + 56px)">
     <div class="wrap">
       ${sectionHead(T('الفريق', 'The team'), t('trainers_title'), t('trainers_sub'))}
-      ${coaches.length ? `<div class="grid-cards grid-cards--2">${coaches.map(trainerCard).join('')}</div>` : emptyState(t('error_generic'))}
+      ${coaches.length ? `<div class="grid-cards grid-cards--4">${coaches.map(trainerCard).join('')}</div>` : emptyState(t('error_generic'))}
     </div>
   </section>`;
 }
