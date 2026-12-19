@@ -38,8 +38,8 @@ let touched = 0;
 for (const page of await htmlFiles(PUBLIC)) {
   const before = await readFile(page, 'utf8');
   const after = before
-    .replace(/(href="\/assets\/css\/[a-z-]+\.css)(\?v=[a-z0-9]+)?"/g, `$1?v=${version}"`)
-    .replace(/(src="\/assets\/js\/[a-z-]+\.js)(\?v=[a-z0-9]+)?"/g, `$1?v=${version}"`);
+    .replace(/(href="\/assets\/css\/[a-z-]+\.css)(\?v=[A-Za-z0-9_]+)?"/g, `$1?v=${version}"`)
+    .replace(/(src="\/assets\/js\/[a-z-]+\.js)(\?v=[A-Za-z0-9_]+)?"/g, `$1?v=${version}"`);
   if (after !== before) {
     await writeFile(page, after);
     touched += 1;

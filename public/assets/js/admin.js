@@ -22,6 +22,31 @@ const TXT = {
     bad_login: 'الإيميل أو الباسورد غلط',
     overview: 'نظرة عامة',
     classes: 'الحصص',
+    programs: 'البرامج',
+    equipment: 'الأجهزة',
+    videos: 'الفيديوهات',
+    members: 'الأعضاء',
+    memberships: 'العضويات',
+    category_ar: 'التصنيف',
+    category_en: 'Category (EN)',
+    created: 'تاريخ التسجيل',
+    days: 'أيام/أسبوع',
+    weeks: 'أسابيع',
+    goal: 'الهدف',
+    level_ar: 'المستوى',
+    level_en: 'Level (EN)',
+    poster: 'صورة الفيديو',
+    tag_ar: 'الوسم',
+    units: 'عدد الوحدات',
+    video_src: 'ملف الفيديو',
+    facebook: 'فيسبوك',
+    status: 'الحالة',
+    activate: 'تفعيل',
+    expire: 'إنهاء',
+    member: 'العضو',
+    plan: 'الباقة',
+    months: 'الشهور',
+    ends: 'ينتهي',
     trainers: 'المدربين',
     plans: 'العضويات',
     schedule: 'الجدول',
@@ -124,6 +149,31 @@ const TXT = {
     bad_login: 'Wrong email or password',
     overview: 'Overview',
     classes: 'Classes',
+    programs: 'Programmes',
+    equipment: 'Equipment',
+    videos: 'Videos',
+    members: 'Members',
+    memberships: 'Memberships',
+    category_ar: 'Category (AR)',
+    category_en: 'Category',
+    created: 'Joined',
+    days: 'Days/week',
+    weeks: 'Weeks',
+    goal: 'Goal',
+    level_ar: 'Level (AR)',
+    level_en: 'Level',
+    poster: 'Poster',
+    tag_ar: 'Tag (AR)',
+    units: 'Units',
+    video_src: 'Video file',
+    facebook: 'Facebook',
+    status: 'Status',
+    activate: 'Activate',
+    expire: 'End',
+    member: 'Member',
+    plan: 'Plan',
+    months: 'Months',
+    ends: 'Ends',
     trainers: 'Trainers',
     plans: 'Memberships',
     schedule: 'Schedule',
@@ -311,7 +361,12 @@ const TABS = [
   ['classes', 'classes'],
   ['trainers', 'trainers'],
   ['plans', 'plans'],
+  ['programs', 'programs'],
+  ['equipment', 'equipment'],
+  ['videos', 'videos'],
   ['schedule', 'schedule'],
+  ['members', 'members'],
+  ['memberships', 'memberships'],
   ['bookings', 'bookings'],
   ['messages', 'messages'],
   ['reviews', 'reviews'],
@@ -389,6 +444,19 @@ function renderTab() {
     case 'schedule': return listTab('sessions', sessionForm, ['day', 'start', 'end'], (row) => [
       dayName(row.day), `${row.start}–${row.end}`, className(row.classId), row.capacity, row.active ? '✓' : '—',
     ]);
+    case 'programs': return listTab('programs', programForm, ['title_ar', 'level_ar', 'days'], (row) => [
+      arText(row, 'title'), arText(row, 'level'), `${row.days}/${row.weeks}`, `${row.minutes}′`, row.active ? '✓' : '—',
+    ]);
+    case 'equipment': return listTab('equipment', equipmentForm, ['name_ar', 'category_ar', 'units'], (row) => [
+      arText(row, 'name'), arText(row, 'category'), row.units, row.active ? '✓' : '—',
+    ]);
+    case 'videos': return listTab('videos', videoForm, ['title_ar', 'tag_ar', 'src'], (row) => [
+      arText(row, 'title'), arText(row, 'tag'), row.src || '—', row.active ? '✓' : '—',
+    ]);
+    case 'members': return listTab('members', memberForm, ['name_ar', 'email', 'phone'], (row) => [
+      row.name, row.email, row.phone || '—', (row.createdAt || '').slice(0, 10),
+    ]);
+    case 'memberships': return membershipsTab();
     case 'bookings': return bookingsTab();
     case 'messages': return messagesTab();
     case 'reviews': return reviewsTab();
@@ -463,6 +531,11 @@ function overviewTab() {
 /* ------------------------------------------------------------- list tabs */
 const COLS = {
   classes: () => [a('title_en'), a('category'), a('duration'), a('active')],
+  programs: () => [a('title_ar'), a('level_ar'), a('days'), a('weeks'), a('active')],
+  equipment: () => [a('name_ar'), a('category_ar'), a('units'), a('active')],
+  videos: () => [a('title_ar'), a('tag_ar'), a('duration'), a('active')],
+  members: () => [a('name_ar'), a('email'), a('phone'), a('created')],
+  memberships: () => [a('member'), a('plan'), a('status'), a('ends')],
   trainers: () => [a('name_en'), a('role_en'), a('tags'), a('active')],
   plans: () => [a('name_en'), a('price'), a('period_en'), a('featured')],
   sessions: () => [a('day'), `${a('start')}–${a('end')}`, a('class'), a('capacity'), a('active')],
@@ -505,6 +578,104 @@ async function removeRow(collection, id) {
   } catch {
     toast(a('error'), 'bad');
   }
+}
+
+function programForm(row = {}) {
+  return formShell('programs', [
+    inputField(a('title_ar'), 'title_ar', row.title_ar),
+    inputField(a('title_en'), 'title_en', row.title_en),
+    inputField(a('level_ar'), 'level_ar', row.level_ar),
+    inputField(a('level_en'), 'level_en', row.level_en),
+    inputField(a('tag_ar'), 'tag_ar', row.tag_ar),
+    textareaField(a('desc_ar'), 'summary_ar', row.summary_ar),
+    textareaField(a('desc_en'), 'summary_en', row.summary_en),
+    inputField(a('days'), 'days', row.days ?? 3, 'number', { min: '1', max: '7' }),
+    inputField(a('weeks'), 'weeks', row.weeks ?? 8, 'number', { min: '1', max: '52' }),
+    inputField(a('duration'), 'minutes', row.minutes ?? 45, 'number', { min: '10', max: '180' }),
+    inputField(a('image'), 'image', row.image || 'img/program-strength.webp'),
+    inputField(a('sort'), 'sort', row.sort ?? 0, 'number'),
+    checkboxField(a('active'), 'active', row.active !== false),
+  ], row);
+}
+
+function equipmentForm(row = {}) {
+  return formShell('equipment', [
+    inputField(a('name_ar'), 'name_ar', row.name_ar),
+    inputField(a('name_en'), 'name_en', row.name_en),
+    inputField(a('category_ar'), 'category_ar', row.category_ar),
+    inputField(a('category_en'), 'category_en', row.category_en),
+    inputField(a('units'), 'units', row.units ?? 1, 'number', { min: '0', max: '999' }),
+    textareaField(a('desc_ar'), 'desc_ar', row.desc_ar),
+    textareaField(a('desc_en'), 'desc_en', row.desc_en),
+    inputField(a('image'), 'image', row.image || 'img/functional.webp'),
+    inputField(a('sort'), 'sort', row.sort ?? 0, 'number'),
+    checkboxField(a('active'), 'active', row.active !== false),
+  ], row);
+}
+
+function videoForm(row = {}) {
+  return formShell('videos', [
+    inputField(a('title_ar'), 'title_ar', row.title_ar),
+    inputField(a('title_en'), 'title_en', row.title_en),
+    inputField(a('tag_ar'), 'tag_ar', row.tag_ar),
+    textareaField(a('desc_ar'), 'desc_ar', row.desc_ar),
+    inputField(a('duration'), 'duration', row.duration ?? 60, 'number', { min: '0', max: '7200' }),
+    inputField(a('poster'), 'poster', row.poster || 'img/video-squat.webp'),
+    inputField(a('video_src'), 'src', row.src || ''),
+    inputField(a('sort'), 'sort', row.sort ?? 0, 'number'),
+    checkboxField(a('active'), 'active', row.active !== false),
+  ], row);
+}
+
+function memberForm(row = {}) {
+  return formShell('members', [
+    inputField(a('name_ar'), 'name', row.name),
+    inputField(a('email'), 'email', row.email),
+    inputField(a('phone'), 'phone', row.phone),
+    inputField(a('goal'), 'goal', row.goal || ''),
+    textareaField(a('notes'), 'note', row.note || ''),
+    checkboxField(a('active'), 'active', row.active !== false),
+  ], row);
+}
+
+function membershipsTab() {
+  const rows = A.data.memberships || [];
+  const setStatus = async (id, status) => {
+    try {
+      await adminApi(`/memberships/${id}`, { method: 'PATCH', body: { status } });
+      await loadAll();
+      toast(a('saved'));
+    } catch {
+      toast(a('error'), 'bad');
+    }
+  };
+  return h('div', {},
+    h('div', { class: 'admin__toolbar' },
+      h('span', { class: 'muted small', text: `${rows.length}` }),
+    ),
+    rows.length
+      ? h('div', { class: 'table-wrap' },
+          h('table', { class: 'table' },
+            h('thead', {}, h('tr', {},
+              h('th', { text: a('member') }), h('th', { text: a('plan') }), h('th', { text: a('status') }),
+              h('th', { text: a('months') }), h('th', { text: a('ends') }), h('th', { text: '' }))),
+            h('tbody', {}, rows.map((row) => h('tr', {},
+              h('td', { text: `${row.memberName || '—'} · ${row.memberPhone || ''}` }),
+              h('td', { text: row.planName_ar || row.planName_en || '—' }),
+              h('td', {}, h('span', { class: `pill ${row.status === 'active' ? 'pill--ok' : ''}`, text: row.status })),
+              h('td', { text: String(row.months ?? '—') }),
+              h('td', { text: row.endsAt ? String(row.endsAt).slice(0, 10) : '—' }),
+              h('td', { class: 'table__actions' },
+                row.status !== 'active'
+                  ? h('button', { class: 'btn btn--sm', type: 'button', text: a('activate'), onclick: () => setStatus(row.id, 'active') })
+                  : h('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: a('expire'), onclick: () => setStatus(row.id, 'expired') }),
+                h('button', { class: 'btn btn--danger btn--sm', type: 'button', text: a('del'), onclick: () => removeRow('memberships', row.id) }),
+              ),
+            ))),
+          ),
+        )
+      : h('div', { class: 'empty' }, h('b', { text: a('empty') })),
+  );
 }
 
 /* ----------------------------------------------------------------- forms */

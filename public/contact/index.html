@@ -3,26 +3,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>تواصل معنا — FORGE</title>
-  <meta name="description" content="العنوان والمواعيد والتواصل مع الجيم." />
-  <meta name="theme-color" content="#0a0a0b" />
+  <title>تواصل معانا — FORGE</title>
+  <meta name="description" content="تواصل مع فريق الجيم: عضويات، جدول، حصص فردية." />
+  <meta name="theme-color" content="#08090a" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="تواصل معنا — FORGE" />
-  <meta property="og:description" content="العنوان والمواعيد والتواصل مع الجيم." />
+  <meta property="og:title" content="تواصل معانا — FORGE" />
+  <meta property="og:description" content="تواصل مع فريق الجيم: عضويات، جدول، حصص فردية." />
   <meta property="og:image" content="/assets/img/hero.webp" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/app.css?v=cb52a204" />
+  <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/img/hero.webp" as="image" />
+  <link rel="stylesheet" href="/assets/css/app.css?v=c42b8db2" />
 </head>
 <body>
+  <a class="skip" href="#main">تخطي إلى المحتوى</a>
+  <div id="app"></div>
   <noscript>
-    <div style="padding:32px;font-family:system-ui">
+    <div style="padding:40px;font-family:system-ui;color:#f3f0ea;background:#08090a">
       <h1>FORGE GYM</h1>
-      <p>This site needs JavaScript. Enable it to browse classes, trainers, prices and the weekly schedule.</p>
+      <p>This site needs JavaScript for the programme, schedule and account pages. Enable it and reload.</p>
     </div>
   </noscript>
-  <script src="/assets/js/app.js?v=cb52a204" defer></script>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/app.js?v=c42b8db2" defer></script>
 </body>
 </html>
